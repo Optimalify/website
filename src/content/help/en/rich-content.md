@@ -18,6 +18,16 @@ text, and an optional button.
 3. Add the **Optimalify Content section** block in the customer account editor — see
    [Add blocks to your pages](add-blocks-in-editor.md).
 
+## Start from a template
+Under your campaign list, **Start from a template** opens a new campaign with the text filled in. It stays a draft until you set **Status = Active** and save.
+
+| Template | Who sees it |
+|---|---|
+| **Sale or promo** | Everyone. Add your button link. |
+| **Notice for dealers or wholesale** | Customers with the tag `wholesale`. Change it to the tag your store uses. |
+| **Shipping update** | Everyone. |
+| **Thank returning customers** | Customers who have ordered more than once. |
+
 ## Fields
 
 | Field | Notes |
