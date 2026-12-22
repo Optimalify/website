@@ -36,9 +36,16 @@ Under your campaign list, **Start from a template** opens a new campaign with th
 | **Heading** | Max 80 characters. |
 | **Text** | Max 500 characters. |
 | **Button** | Optional. A **label** (max 30) and a **full `https://` link**. |
+| **Discount code** | Optional, max 50 characters. Customers see it with a **Copy code** button. Create the code in Shopify **Discounts** first; the app only displays it. |
+| **Track sales from this button** | Adds UTM tags to the button link (see below). |
 | **Layout** | **Image left**, **Image right**, **Image on top**, or **Text only**. |
 
 On narrow screens, **Image left** and **Image right** stack to **Image on top**.
+
+## See what a campaign sells
+With **Track sales from this button** on, the button link gets `utm_source=customer_account`, `utm_medium=optimalify` and
+`utm_campaign` set to your campaign name. Look for them in your Shopify marketing reports. A link that already has UTM
+tags is left as it is. Views and clicks for each campaign are in the campaign list and under **Analytics**.
 
 ## Tips
 - Pair it with an [announcement banner](banner.md) for launches: the banner announces, the card tells the story.
