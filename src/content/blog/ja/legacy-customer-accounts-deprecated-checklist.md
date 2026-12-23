@@ -111,7 +111,3 @@ Shopifyのアップグレードページによると、30日以内であれば�
 
 - [Legacy customer accounts are now deprecated](https://shopify.dev/changelog/posts/legacy-customer-accounts-are-deprecated)(Shopify developer changelog、2026年2月26日)
 - [Upgrading to customer accounts from legacy customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/upgrade)(Shopifyヘルプセンター)
-
-## 顧客アカウントのコンテンツを数分で作り直す
-
-Optimalifyなら、新しい顧客アカウントのページに、お知らせバナー、プロフィール項目、信頼バッジ、決済アイコン、お問い合わせ先を、テーマのコードなしで追加できます。無料プランではブロックを1つご利用いただけるので、お客様が最も必要としているものを1つ作り直し、そこから判断できます。[Shopify App StoreからOptimalifyを追加](install:listing)するか、まず[はじめにガイド](/help/getting-started)をご覧ください。

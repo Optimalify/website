@@ -52,10 +52,8 @@ Shopifyの移行ガイドには、引き継がれないものとして、旧ア�
 ## 進め方
 
 1. Shopify管理画面の**設定 → 顧客アカウント**で、旧ページが担っていた機能を書き出します。
-2. Optimalifyをインストールし、上記のブロックを設定します。[はじめに](getting-started.md)と[ページにブロックを追加する](add-blocks-in-editor.md)をご覧ください。
+2. 上記のブロックを設定します。[はじめに](getting-started.md)と[ページにブロックを追加する](add-blocks-in-editor.md)をご覧ください。
 3. ログイン済みのテストアカウントで、新しい顧客アカウントの表示を確認します。
 4. **設定 → 顧客アカウント**からアップグレードします。
 
-無料プランでは、同時に有効にできるブロックは1つです。まずはお客様にとって最も必要なものから始めてください。プランの内容はApp Storeの掲載ページでご確認いただけます。
-
-**まずは試してみる：**[Shopify App StoreからOptimalifyを追加](https://apps.shopify.com/optimalify-customer-account?utm_source=optimalify.org&utm_medium=help&utm_campaign=organic)
+無料プランでは、同時に有効にできるブロックは1つです。まずはお客様にとって最も必要なものから始めてください。

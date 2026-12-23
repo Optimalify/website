@@ -102,7 +102,3 @@ Shopifyの新しい顧客アカウントには、自然にたずねられる場�
 - [About metafields in customer accounts](https://shopify.dev/docs/apps/build/customer-accounts/metafields-in-customer-accounts)、shopify.dev(拡張機能からの顧客メタフィールドの読み取りと書き込み)
 - [Managing and editing your discounts](https://help.shopify.com/en/manual/discounts/managing-discount-codes)、Shopifyヘルプセンター(共有可能な割引リンク)
 - Optimalifyの動作については、当社の[プロフィールガイド](/help/profile)と[バナーのターゲット設定ガイド](/help/banner-targeting)で説明しています
-
-## 誕生日の収集を始めましょう
-
-Optimalifyのプロフィールブロックなら、テーマのコードなしで、プロフィールページに誕生日と連絡方法の設定フォームを追加できます。無料プランでは1つのブロックを利用できるので、まずはプロフィールから始め、あとからProプランでバースデーバナーを追加することもできます。Proプランはすべてのブロックを利用でき、14日間の無料トライアルがあります。[Shopify App StoreからOptimalifyを追加](install:listing)してください。

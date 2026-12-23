@@ -103,7 +103,3 @@ Checked against Shopify's documentation on October 1, 2026:
 - [Customizing customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/customize-customer-accounts) and [Customizing customer accounts pages](https://help.shopify.com/en/manual/customers/customer-accounts/customize-customer-accounts/customize), Shopify Help Center
 - [Customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts) and [Upgrading from legacy customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/upgrade), Shopify Help Center
 - [Building apps for customer accounts](https://shopify.dev/docs/apps/build/customer-accounts) and [About inline UI extensions](https://shopify.dev/docs/apps/build/customer-accounts/inline-extensions), shopify.dev
-
-## Fill in the empty parts of the page
-
-Out of the box, the new account pages are clean and a little bare. Optimalify gives you 13 no-code blocks for them, such as Banner, FAQ, Invoice download and Trust badges, configured in the app and placed in the editor you just read about. The Free plan covers one block. [Add Optimalify from the Shopify App Store](install:listing) and try the one that fits your store first.

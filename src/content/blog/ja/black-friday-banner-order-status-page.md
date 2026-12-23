@@ -113,7 +113,3 @@ Shopifyでは、ページ自体にブロックを追加する必要がありま�
 - [Managing and editing your discounts](https://help.shopify.com/en/manual/discounts/managing-discount-codes)(共有可能な割引リンク)、Shopifyヘルプセンター
 - [Upgrading from legacy customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/upgrade)、Shopifyヘルプセンター(エディターでのアプリブロックの追加)
 - スケジュールとターゲット設定については、当社の[バナーのターゲット設定ガイド](/help/banner-targeting)で説明しています
-
-## ピーク前にバナーを準備しましょう
-
-Optimalifyなら、テーマのコードを触らずに、メッセージの作成、スケジュール設定、注文状況ページへの配置ができます。[Shopify App StoreからOptimalifyを追加](install:listing)して、無料プランでブラックフライデーのバナーを設定するか、先に[バナーガイド](/help/banner)をご覧ください。

@@ -72,12 +72,10 @@ and a custom sign-in or registration experience built into your theme. Read the
 ## Do it in this order
 
 1. In Shopify admin, **Settings → Customer accounts**: note what your legacy pages did.
-2. Install Optimalify and set up the blocks above. See
+2. Set up the blocks above. See
    [Getting started](getting-started.md) and [Add blocks to your pages](add-blocks-in-editor.md).
 3. Preview the new accounts as a signed-in test customer.
 4. Upgrade from **Settings → Customer accounts**.
 
 On the Free plan one block can be active at a time, so start with the one your customers
-miss most. Plans are on the App Store listing.
-
-**Ready to try it?** [Add Optimalify from the Shopify App Store](https://apps.shopify.com/optimalify-customer-account?utm_source=optimalify.org&utm_medium=help&utm_campaign=organic).
+miss most.

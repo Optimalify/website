@@ -111,7 +111,3 @@ Checked against Shopify's documentation on October 1, 2026:
 
 - [Legacy customer accounts are now deprecated](https://shopify.dev/changelog/posts/legacy-customer-accounts-are-deprecated), Shopify developer changelog, February 26, 2026
 - [Upgrading to customer accounts from legacy customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/upgrade), Shopify Help Center
-
-## Rebuild your customer account content in minutes
-
-Optimalify adds an announcement banner, profile fields, trust badges, payment icons and a support contact block to the new customer account pages, with no theme code. The Free plan covers one block, so you can recreate the one thing your customers miss most and decide from there. [Add Optimalify from the Shopify App Store](install:listing), or start with the [getting started guide](/help/getting-started).

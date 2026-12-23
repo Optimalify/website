@@ -104,7 +104,3 @@ Checked against Shopify's documentation on October 1, 2026:
 - [Order status announcement and block targets](https://shopify.dev/docs/api/customer-account-ui-extensions/2026-07/targets/order-status), shopify.dev
 - [Upgrading from legacy customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/upgrade) and [Customizing customer accounts pages](https://help.shopify.com/en/manual/customers/customer-accounts/customize-customer-accounts/customize), Shopify Help Center
 - Optimalify behavior is documented in our own [Banner guide](/help/banner)
-
-## Put your first banner live today
-
-Optimalify's Banner block takes the steps above and makes them a form: write the message, set it Active, place the block. The Free plan includes one block, which is enough for a banner. [Add Optimalify from the Shopify App Store](install:listing), or read the [getting started guide](/help/getting-started) first.

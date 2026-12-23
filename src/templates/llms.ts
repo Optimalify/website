@@ -43,7 +43,6 @@ ${posts}
 
 - [ヘルプセンター トップ](${abs('/help/index.md')}): すべてのガイドと、各ブロックの表示場所
 - [ホーム](${abs('/')}): 製品概要とよくある質問
-- [ファウンディングマーチャント](${abs('/founding')}): 先着20ストアは、15分のフィードバック通話と引き換えにProプランを6か月間無料で利用できます
 - サポート: ${SITE.supportEmail}
 `
       : `# ${SITE.name}
@@ -68,7 +67,6 @@ ${posts}
 
 - [Help Center index](${abs('/help/index.md')}): all guides, and where each block appears
 - [Home](${abs('/')}): product overview and FAQ
-- [Founding merchants](${abs('/founding')}): the first 20 stores get Pro free for 6 months in exchange for a 15-minute feedback call
 - Support: ${SITE.supportEmail}
 `;
   return new Response(body, {headers: {'content-type': 'text/plain; charset=utf-8'}});

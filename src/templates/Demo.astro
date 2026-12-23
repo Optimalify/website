@@ -1,17 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {SITE, listingUrl} from '../config';
 import {type Locale} from '../i18n';
 import {demo} from '../i18n/pages';
-import {ui} from '../i18n/ui';
 
 interface Props {
   locale: Locale;
 }
 const {locale} = Astro.props;
 const c = demo[locale];
-const installLabel = ui[locale].install;
-const installHref = listingUrl('demo');
 
 // Screenshots are shared by both locales (they show the English demo store).
 const shots = [
@@ -24,12 +20,11 @@ const shots = [
 const pages = c.pages.map((p, i) => ({...p, ...shots[i]}));
 ---
 
-<BaseLayout title={c.title} description={c.description} surface="demo">
+<BaseLayout title={c.title} description={c.description}>
   <section class="wrap demo-head">
     <h1>{c.h1}</h1>
     <p>{c.lede}</p>
     <div class="demo-actions">
-      <a href={installHref} class="btn btn-primary">{installLabel}</a>
       <a href="https://optimalify-customer-account.myshopify.com/pages/use-cases" class="btn btn-ghost">{c.useCases}</a>
     </div>
     <p class="demo-note">{c.note}</p>
@@ -45,12 +40,6 @@ const pages = c.pages.map((p, i) => ({...p, ...shots[i]}));
       </article>
     ))}
   </section>
-
-  <section class="wrap demo-end">
-    <h2>{c.endH}</h2>
-    <p>{c.endBefore}<a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>{c.endAfter}</p>
-    <a href={installHref} class="btn btn-primary">{installLabel}</a>
-  </section>
 </BaseLayout>
 
 <style>
@@ -58,6 +47,7 @@ const pages = c.pages.map((p, i) => ({...p, ...shots[i]}));
   .demo-head p { max-width: 640px; margin: 12px 0 22px; font-size: 1.1rem; }
   .demo-actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .demo-head .demo-note { margin: 12px 0 0; font-size: 0.95rem; }
+  .demo-list { padding-bottom: 16px; }
   .demo-list article { margin: 0 0 56px; }
   .demo-list h2 { margin: 0 0 4px; }
   .demo-list p { margin: 0 0 8px; }
@@ -70,6 +60,4 @@ const pages = c.pages.map((p, i) => ({...p, ...shots[i]}));
     border: 1px solid #e4e4ee;
     border-radius: 12px;
   }
-  .demo-end { padding-bottom: 72px; }
-  .demo-end p { margin: 8px 0 18px; }
 </style>
