@@ -18,11 +18,10 @@ status** pages. One click gives them a PDF for that order.
 
 ## Set it up
 
-1. Install Optimalify from the Shopify App Store (link at the end of this page).
-2. **Apps → Optimalify → Blocks → Invoice download**.
-3. Enter your business name and address (and a tax ID if you want one printed), set
+1. **Apps → Optimalify → Blocks → Invoice download**.
+2. Enter your business name and address (and a tax ID if you want one printed), set
    **Status = Active**, then **Save**.
-4. Open an order in a signed-in test account and check the action is there. There is no
+3. Open an order in a signed-in test account and check the action is there. There is no
    editor block to place: order actions are added by the app.
 
 All fields are explained in [Invoice download](invoice.md).
@@ -49,11 +48,9 @@ you or your accountant to confirm. The full walkthrough is in Japanese: [qualifi
   are signed and expire after a few minutes.
 - Invoices are **receipt-style**: they don't include the customer's name or billing address.
 - Guest-checkout orders and orders older than about **60 days** don't show the action.
-- On the Free plan one block can be active at a time. Plans are on the App Store listing.
+- On the Free plan one block can be active at a time.
 
 ## Not showing up?
 
 Check the block is **Active**, the customer is signed in and the order isn't cancelled. More
 in [FAQ & troubleshooting](faq-troubleshooting.md).
-
-**Ready to try it?** [Add Optimalify from the Shopify App Store](https://apps.shopify.com/optimalify-customer-account?utm_source=optimalify.org&utm_medium=help&utm_campaign=organic) and see the plans there.

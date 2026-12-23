@@ -5,14 +5,15 @@ export interface Ui {
   tagline: string;
   siteDescription: string;
   footNote: string;
-  install: string;
+  /** Site-wide notice; the support mailto link sits between the two halves. */
+  shutdown: {before: string; after: string};
   nav: {features: string; how: string; demo: string; blog: string; help: string};
   homeLabel: string;
   switcherLabel: string;
   langBar: {text: string; link: string; dismiss: string};
   foot: {
-    product: string; features: string; how: string; demo: string; pricing: string; faq: string;
-    founding: string; blog: string; helpCenter: string; gettingStarted: string; addBlocks: string;
+    product: string; features: string; how: string; demo: string; faq: string;
+    blog: string; helpCenter: string; gettingStarted: string; addBlocks: string;
     allGuides: string; contact: string; notAffiliated: string; legal: string;
   };
   help: {
@@ -32,18 +33,21 @@ export const ui: Record<Locale, Ui> = {
   ja: {
     tagline: '顧客がログインする場所で、お客様に出会う',
     siteDescription:
-      'Optimalifyは、お知らせバナー、プロフィール項目、信頼バッジ、決済アイコン、お問い合わせ先を、' +
-      'Shopifyの顧客アカウントページに追加するアプリです。テーマのコード編集は不要です。',
+      'Optimalify Customer Accountは2027年1月1日にサービスを終了するShopifyアプリで、Shopify App Storeでの提供は終了しました。' +
+      'Shopifyの顧客アカウントページに、お知らせバナー、プロフィール項目、信頼バッジなどを追加するアプリです。',
     footNote:
       'Shopifyの新しい顧客アカウント向けのブロック。お知らせバナー、プロフィール項目、信頼バッジ、決済アイコン、お問い合わせ先などを追加できます。',
-    install: 'Shopifyに追加',
+    shutdown: {
+      before: 'Optimalify Customer Accountは2027年1月1日にサービスを終了します。Shopify App Storeでの提供は終了しました。すでにご利用中の方は、',
+      after: ' までメールでお問い合わせください。',
+    },
     nav: {features: '機能', how: '使い方', demo: 'デモ', blog: 'ブログ', help: 'ヘルプセンター'},
     homeLabel: 'Optimalify ホーム',
     switcherLabel: '言語を選択',
     langBar: {text: 'This page is also available in English.', link: 'View in English', dismiss: '閉じる'},
     foot: {
-      product: 'プロダクト', features: '機能', how: '使い方', demo: 'デモ', pricing: '料金', faq: 'よくある質問',
-      founding: 'ファウンディングマーチャント', blog: 'ブログ', helpCenter: 'ヘルプセンター',
+      product: 'プロダクト', features: '機能', how: '使い方', demo: 'デモ', faq: 'よくある質問',
+      blog: 'ブログ', helpCenter: 'ヘルプセンター',
       gettingStarted: 'はじめに', addBlocks: 'ブロックの追加', allGuides: 'すべてのガイド',
       contact: 'お問い合わせ', notAffiliated: 'Shopify Inc. とは提携していません', legal: '運営者情報',
     },
@@ -82,18 +86,21 @@ export const ui: Record<Locale, Ui> = {
   en: {
     tagline: 'Meet customers where they sign in',
     siteDescription:
-      'Optimalify adds announcement banners, profile fields, trust badges, payment icons and support ' +
-      'contact links to your Shopify customer account pages — no theme code.',
+      'Optimalify Customer Account is discontinued: it shuts down on January 1, 2027 and is no longer on the ' +
+      'Shopify App Store. It added banners, profile fields, trust badges and more to customer account pages.',
     footNote:
       'Blocks for Shopify’s new customer accounts — announcement banners, profile fields, trust badges, payment icons and support contact.',
-    install: 'Add to Shopify',
+    shutdown: {
+      before: 'Optimalify Customer Account is shutting down on January 1, 2027. It is no longer available on the Shopify App Store. Already using it? Email ',
+      after: ' for help.',
+    },
     nav: {features: 'Features', how: 'How it works', demo: 'Demo', blog: 'Blog', help: 'Help Center'},
     homeLabel: 'Optimalify home',
     switcherLabel: 'Choose language',
     langBar: {text: 'このページは日本語でもご覧いただけます。', link: '日本語で見る', dismiss: 'Dismiss'},
     foot: {
-      product: 'Product', features: 'Features', how: 'How it works', demo: 'Demo', pricing: 'Pricing', faq: 'FAQ',
-      founding: 'Founding merchants', blog: 'Blog', helpCenter: 'Help Center',
+      product: 'Product', features: 'Features', how: 'How it works', demo: 'Demo', faq: 'FAQ',
+      blog: 'Blog', helpCenter: 'Help Center',
       gettingStarted: 'Getting started', addBlocks: 'Add blocks', allGuides: 'All guides',
       contact: 'Contact', notAffiliated: 'Not affiliated with Shopify Inc.', legal: 'Legal notice',
     },

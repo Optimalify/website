@@ -1,4 +1,3 @@
-import {PLANS} from '../config';
 import type {Locale} from './index';
 
 export interface HomeCopy {
@@ -12,12 +11,7 @@ export interface HomeCopy {
   trust: {eyebrow: string; h2: string; lede: string; ticks: string[]; link: string};
   profile: {eyebrow: string; h2: string; lede: string; ticks: string[]; link: string};
   how: {eyebrow: string; h2: string; lede: string; steps: {h: string; p: string}[]; footBefore: string; footLink: string; footAfter: string};
-  pricing: {
-    eyebrow: string; h2: string; lede: string; free: string; blocksLine: string; pro: string;
-    perMonth: string; altPrice: string; proTicks: string[];
-  };
   faq: {eyebrow: string; h2: string; items: {q: string; a: string}[]; footBefore: string; footLink: string; footAfter: string};
-  cta: {h2: string; p: string; browse: string; noteBefore: string; noteLink: string};
 }
 
 const ja: HomeCopy = {
@@ -127,17 +121,6 @@ const ja: HomeCopy = {
     footLink: 'エディターでのブロックの追加方法',
     footAfter: 'で、ブロックを置ける全箇所をスクリーンショット付きで解説しています。',
   },
-  pricing: {
-    eyebrow: '料金',
-    h2: 'まずは無料で。すべてのブロックを使いたくなったらアップグレード。',
-    lede: 'お支払いはすべて米ドル（USD）建てで請求されます。',
-    free: '無料',
-    blocksLine: `${PLANS.free.blocks}ブロック`,
-    pro: 'Pro',
-    perMonth: ' / 月',
-    altPrice: `または年額 $${PLANS.pro.yearly}（${PLANS.pro.yearlySaving}お得）`,
-    proTicks: ['すべてのブロック', `${PLANS.pro.trialDays}日間の無料トライアル`],
-  },
   faq: {
     eyebrow: 'FAQ',
     h2: 'ストア運営者からよくいただくご質問',
@@ -150,21 +133,12 @@ const ja: HomeCopy = {
         a: 'はい。Optimalify内、またはShopifyのTranslate & Adaptアプリでテキストを翻訳すると、お客様がご利用中の言語で表示されます。標準の文言は、英語、日本語、ベトナム語、ドイツ語、フランス語、スペイン語、オランダ語、イタリア語に翻訳済みで提供されます。'},
       {q: 'Optimalifyは顧客データを収集しますか？',
         a: 'プロフィールブロックは、お客様が自発的に入力した内容（誕生日や連絡の希望など）を、そのお客様自身のレコードにメタフィールドとして保存します。請求書のダウンロードは、PDFを作成するためにお客様ご自身の注文を読み取ります。もう一度購入は、お客様ご自身の注文履歴をブラウザー上で読み取り、会員ウォレットは、ストアが指定したお客様のメタフィールドを読み取ります。その他のブロックは、設定した内容を表示するだけです。'},
-      {q: '料金はいくらですか？',
-        a: `無料プランでは${PLANS.free.blocks}ブロックをご利用いただけます。Proプランはすべての13ブロックが利用でき、月額$${PLANS.pro.monthly}または年額$${PLANS.pro.yearly}（${PLANS.pro.yearlySaving}お得）で、${PLANS.pro.trialDays}日間の無料トライアルが付きます。請求はすべて米ドル（USD）建てです。`},
       {q: 'ブロックが表示されないのはなぜですか？',
         a: 'ほとんどの場合、次のどちらかが原因です。エントリーが「有効」ではなく「下書き」のままになっているか、顧客アカウントエディターでブロックが追加・保存されていないかです。その他の原因は、トラブルシューティングガイドで順に確認できます。'},
     ],
     footBefore: 'さらに詳しくは、',
     footLink: 'FAQ・トラブルシューティングガイド',
     footAfter: 'をご覧いただくか、次のアドレスまでメールでお問い合わせください：',
-  },
-  cta: {
-    h2: 'お客様が毎回開くページに、ストアからの情報を載せませんか',
-    p: `テーマのコード編集なしで13種類のブロックを利用できます。まずは無料プランから、またはProプランを${PLANS.pro.trialDays}日間無料でお試しください。`,
-    browse: 'ヘルプセンターを見る',
-    noteBefore: '先着20ストアに該当しますか？',
-    noteLink: 'ファウンディングマーチャントの特典を見る →',
   },
 };
 
@@ -268,17 +242,6 @@ const en: HomeCopy = {
     footLink: 'Adding blocks in the editor',
     footAfter: ' has screenshots of every spot a block can go.',
   },
-  pricing: {
-    eyebrow: 'Pricing',
-    h2: 'Start free. Upgrade when you want every block.',
-    lede: 'All charges are billed in USD.',
-    free: 'Free',
-    blocksLine: `${PLANS.free.blocks} block`,
-    pro: 'Pro',
-    perMonth: ' / month',
-    altPrice: `or $${PLANS.pro.yearly}/year — save ${PLANS.pro.yearlySaving}`,
-    proTicks: ['All blocks', `${PLANS.pro.trialDays}-day free trial`],
-  },
   faq: {
     eyebrow: 'FAQ',
     h2: 'Questions merchants ask first',
@@ -291,21 +254,12 @@ const en: HomeCopy = {
         a: 'Yes. Translate your text inside Optimalify or in Shopify’s Translate & Adapt app, and customers see it in the language they shop in. Built-in wording comes translated in English, Japanese, Vietnamese, German, French, Spanish, Dutch and Italian.'},
       {q: 'Does Optimalify collect customer data?',
         a: 'Profile stores what customers voluntarily enter (such as a birthday and contact preferences) as metafields on their own customer record. Invoice download reads the customer’s own order to build the PDF. Buy again reads the customer’s own order history in their browser, and Member wallet reads the customer metafields you choose. The other blocks only display what you configure.'},
-      {q: 'How much does it cost?',
-        a: `Free covers ${PLANS.free.blocks} block. Pro covers all 13 blocks for $${PLANS.pro.monthly}/month, or $${PLANS.pro.yearly}/year (save ${PLANS.pro.yearlySaving}), with a ${PLANS.pro.trialDays}-day free trial. All charges are billed in USD.`},
       {q: 'Why isn’t my block showing?',
         a: 'Almost always one of two things: the entry is still Draft rather than Active, or the block hasn’t been added and saved in the customer account editor. The troubleshooting guide walks through the rest.'},
     ],
     footBefore: 'More in the ',
     footLink: 'full FAQ & troubleshooting guide',
     footAfter: ', or email ',
-  },
-  cta: {
-    h2: 'Put something on the page your customers already open',
-    p: `13 blocks, no theme code. Start on Free, or try Pro free for ${PLANS.pro.trialDays} days.`,
-    browse: 'Browse the Help Center',
-    noteBefore: 'Among the first 20 stores? ',
-    noteLink: 'See the founding merchants offer →',
   },
 };
 

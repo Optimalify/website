@@ -102,7 +102,3 @@ Checked against Shopify's documentation on October 1, 2026:
 - [About metafields in customer accounts](https://shopify.dev/docs/apps/build/customer-accounts/metafields-in-customer-accounts), shopify.dev (reading and writing customer metafields from an extension)
 - [Managing and editing your discounts](https://help.shopify.com/en/manual/discounts/managing-discount-codes), Shopify Help Center (shareable discount links)
 - Optimalify behavior is documented in our own [Profile guide](/help/profile) and [banner targeting guide](/help/banner-targeting)
-
-## Start collecting birthdays
-
-Optimalify's Profile block adds a birthday and contact preferences form to the Profile page with no theme code. The Free plan includes one block, so you can start with Profile and add a birthday banner later on Pro, which includes all blocks with a 14-day free trial. [Add Optimalify from the Shopify App Store](install:listing).

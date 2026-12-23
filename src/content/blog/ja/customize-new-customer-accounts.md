@@ -103,7 +103,3 @@ Shopify自身のページに、次の制限が明記されています。
 - [Customizing customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/customize-customer-accounts)と[Customizing customer accounts pages](https://help.shopify.com/en/manual/customers/customer-accounts/customize-customer-accounts/customize)(Shopifyヘルプセンター)
 - [Customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts)と[Upgrading from legacy customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/upgrade)(Shopifyヘルプセンター)
 - [Building apps for customer accounts](https://shopify.dev/docs/apps/build/customer-accounts)と[About inline UI extensions](https://shopify.dev/docs/apps/build/customer-accounts/inline-extensions)(shopify.dev)
-
-## ページの空いた部分を埋めましょう
-
-初期状態の新しいアカウントページは、すっきりしている反面、少し物足りなく感じられます。Optimalifyには、お知らせバナー、よくある質問、請求書ダウンロード、信頼バッジなど、ノーコードで使えるブロックが13種類あります。設定はアプリで行い、配置は本記事で解説したエディターで行います。無料プランではブロックを1つご利用いただけます。[Shopify App StoreからOptimalifyを追加](install:listing)して、ストアに合うものからお試しください。

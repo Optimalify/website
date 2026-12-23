@@ -113,7 +113,3 @@ Checked against Shopify's documentation on October 1, 2026:
 - [Managing and editing your discounts](https://help.shopify.com/en/manual/discounts/managing-discount-codes) (shareable discount links), Shopify Help Center
 - [Upgrading from legacy customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/upgrade), Shopify Help Center (adding app blocks in the editor)
 - Scheduling and targeting are documented in our own [banner targeting guide](/help/banner-targeting)
-
-## Get the banner ready before the rush
-
-Optimalify lets you write the message, schedule it and place it on the order status page without touching theme code. [Add Optimalify from the Shopify App Store](install:listing) and set up your Black Friday banner on the Free plan, or read the [Banner guide](/help/banner) first.

@@ -1,7 +1,6 @@
 import {defineConfig} from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import {visit} from 'unist-util-visit';
-import {listingUrl} from './src/config.ts';
 
 /** English content lives under /en/; Japanese (the default locale) is unprefixed. */
 const localePrefix = (file) => (/[\\/]content[\\/](?:help|blog)[\\/]en[\\/]/.test(file?.path ?? '') ? '/en' : '');
@@ -22,21 +21,9 @@ function remarkRewriteHelpLinks() {
       if (m) {
         const [, slug, hash = ''] = m;
         node.url = slug === 'index' ? `${prefix}/help/${hash}` : `${prefix}/help/${slug}/${hash}`;
-      } else if (prefix && /^\/(?:help|blog|demo|founding)(?:[/#?]|$)/.test(node.url)) {
+      } else if (prefix && /^\/(?:help|blog|demo)(?:[/#?]|$)/.test(node.url)) {
         node.url = prefix + node.url;
       }
-    });
-  };
-}
-
-/**
- * Blog posts link to the App Store with `[text](install:listing)`; this swaps in
- * the UTM-tagged listing URL from src/config.ts so the URL is never typed twice.
- */
-function remarkInstallLink() {
-  return (tree) => {
-    visit(tree, 'link', (node) => {
-      if (node.url === 'install:listing') node.url = listingUrl('blog');
     });
   };
 }
@@ -95,6 +82,8 @@ function rehypeWrapTables() {
 export default defineConfig({
   site: 'https://optimalify.org',
   trailingSlash: 'ignore',
+  // The founding merchants offer ended; static output turns these into meta-refresh pages.
+  redirects: {'/founding': '/', '/en/founding': '/en/'},
   // Japanese is the default and lives at `/`; English lives under `/en/`.
   i18n: {
     defaultLocale: 'ja',
@@ -107,7 +96,7 @@ export default defineConfig({
     }),
   ],
   markdown: {
-    remarkPlugins: [remarkRewriteHelpLinks, remarkInstallLink, remarkYoutubeFacade],
+    remarkPlugins: [remarkRewriteHelpLinks, remarkYoutubeFacade],
     rehypePlugins: [rehypeWrapTables],
     shikiConfig: {theme: 'github-light'},
   },

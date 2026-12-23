@@ -104,7 +104,3 @@ Shopifyのお知らせ配置は、仕様として閉じられる帯です。Opti
 - [Order status announcement and block targets](https://shopify.dev/docs/api/customer-account-ui-extensions/2026-07/targets/order-status)(shopify.dev)
 - [Upgrading from legacy customer accounts](https://help.shopify.com/en/manual/customers/customer-accounts/upgrade)と[Customizing customer accounts pages](https://help.shopify.com/en/manual/customers/customer-accounts/customize-customer-accounts/customize)(Shopifyヘルプセンター)
 - Optimalifyの動作については、自社の[バナーガイド](/help/banner)に記載しています
-
-## 最初のバナーを今日公開しましょう
-
-Optimalifyのバナーブロックは、上記の手順をフォームにまとめたものです。メッセージを書き、有効に設定し、ブロックを配置するだけです。無料プランではブロックを1つご利用いただけます。バナーには十分です。[Shopify App StoreからOptimalifyを追加](install:listing)するか、先に[はじめにガイド](/help/getting-started)をご覧ください。
