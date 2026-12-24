@@ -33,12 +33,12 @@ export const ui: Record<Locale, Ui> = {
   ja: {
     tagline: '顧客がログインする場所で、お客様に出会う',
     siteDescription:
-      'Optimalify Customer Accountは2027年1月1日にサービスを終了するShopifyアプリで、Shopify App Storeでの提供は終了しました。' +
+      'Optimalify Customer Accountは2026年12月24日にサービスを終了したShopifyアプリです。' +
       'Shopifyの顧客アカウントページに、お知らせバナー、プロフィール項目、信頼バッジなどを追加するアプリです。',
     footNote:
       'Shopifyの新しい顧客アカウント向けのブロック。お知らせバナー、プロフィール項目、信頼バッジ、決済アイコン、お問い合わせ先などを追加できます。',
     shutdown: {
-      before: 'Optimalify Customer Accountは2027年1月1日にサービスを終了します。Shopify App Storeでの提供は終了しました。すでにご利用中の方は、',
+      before: 'Optimalify Customer Accountは2026年12月24日にサービスを終了しました。ご不明な点は、',
       after: ' までメールでお問い合わせください。',
     },
     nav: {features: '機能', how: '使い方', demo: 'デモ', blog: 'ブログ', help: 'ヘルプセンター'},
@@ -86,13 +86,13 @@ export const ui: Record<Locale, Ui> = {
   en: {
     tagline: 'Meet customers where they sign in',
     siteDescription:
-      'Optimalify Customer Account is discontinued: it shuts down on January 1, 2027 and is no longer on the ' +
-      'Shopify App Store. It added banners, profile fields, trust badges and more to customer account pages.',
+      'Optimalify Customer Account was a Shopify app that shut down on December 24, 2026. ' +
+      'It added banners, profile fields, trust badges and more to customer account pages.',
     footNote:
       'Blocks for Shopify’s new customer accounts — announcement banners, profile fields, trust badges, payment icons and support contact.',
     shutdown: {
-      before: 'Optimalify Customer Account is shutting down on January 1, 2027. It is no longer available on the Shopify App Store. Already using it? Email ',
-      after: ' for help.',
+      before: 'Optimalify Customer Account shut down on December 24, 2026. If it is still installed on your store, you can uninstall it. Questions? Email ',
+      after: '.',
     },
     nav: {features: 'Features', how: 'How it works', demo: 'Demo', blog: 'Blog', help: 'Help Center'},
     homeLabel: 'Optimalify home',
