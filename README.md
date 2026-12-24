@@ -73,9 +73,8 @@ frontmatter (`updated` and `draft` are optional). They render at `/blog/<slug>`,
 
 ## Shutdown
 
-The app shuts down on January 1, 2027 and is off the App Store. Every page shows the notice from
-`t.shutdown` (`src/i18n/ui.ts`); keep the Help Center online for stores still using it, and don't
-add install links.
+The app shut down on December 24, 2026 and is off the App Store. Every page shows the notice from
+`t.shutdown` (`src/i18n/ui.ts`); don't add install links.
 
 ## Deploying
 
