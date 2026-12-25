@@ -2,7 +2,9 @@
 export interface Found {name: string; handle: string; active: boolean}
 
 const TYPE = /^shopify:\/\/apps\/([^/]+)\/blocks\/([^/]+)/;
-const title = (handle: string) => handle.split('-').filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+const CAPS = new Set(['faq', 'sms', 'seo', 'ai', 'b2b', 'gdpr', 'pdf']);
+const title = (handle: string) => handle.split('-').filter(Boolean)
+  .map((w) => (CAPS.has(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1))).join(' ');
 
 /** Theme JSON may start with a comment block. */
 function parse(content: string): unknown {
