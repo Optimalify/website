@@ -1,6 +1,7 @@
 # optimalify.org
 
-Marketing site + Help Center for **Optimalify**, the Shopify customer-account blocks app.
+A free tool that helps Shopify merchants replace paid apps with ones they build in Shopify Shell:
+list your apps, see what to replace or keep, copy the prompt. The old app's Help Center and blog are still here.
 Astro, static output, deployed to GitHub Pages on every push to `main`.
 
 ## Run it
@@ -17,20 +18,22 @@ npm run preview   # serve dist/
 
 | Path | What |
 |---|---|
-| `src/i18n/` | Locale helpers (`index.ts`), shared UI strings (`ui.ts`), page copy (`home.ts`, `pages.ts`) — **ja and en side by side** |
-| `src/templates/` | The page templates (Home, Demo, BlogIndex, BlogPost, HelpArticle); they take a `locale` prop |
+| `src/data/guides.ts` | **The home page's content**: guides, prompts, templates, free/paid lists, sources |
+| `src/data/matchers.ts` | How a pasted app name is matched to a guide. Runs in the browser |
+| `src/i18n/` | Locale helpers (`index.ts`) and shared UI strings (`ui.ts`) — **ja and en side by side** |
+| `src/templates/` | The page templates (Home, BlogIndex, BlogPost, HelpArticle); they take a `locale` prop |
 | `src/pages/**` | Japanese routes at `/…`; `src/pages/en/**` is the English twin — thin wrappers around the templates |
 | `src/content/help/{ja,en}/*.md` | **The Help Center. Source of truth for the KB**, one file per article per locale |
 | `src/pages/help/[slug].astro` | Renders one article as HTML at `/help/<slug>` (`/en/help/<slug>` for English) |
 | `src/pages/help/[slug].md.ts` | Serves the *same file* verbatim at `/help/<slug>.md` (`/en/help/<slug>.md`) |
 | `src/pages/llms.txt.ts` | `/llms.txt` (ja) and `/en/llms.txt` — machine-readable index of the KB |
-| `src/components/AccountMock.astro` | The customer-account mockups, rebuilt in HTML |
 | `src/config.ts` | Domain and support email |
 | `src/content/blog/{ja,en}/*.md` | Blog posts |
 
 ### Languages
 
-Japanese is the default locale and lives **unprefixed** (`/`, `/help/banner`, `/blog/…`, `/rss.xml`);
+The home page is **English only** at `/` (Shell is in English); `/en/` redirects to it. Everything else:
+Japanese is the default locale and lives **unprefixed** (`/help/banner`, `/blog/…`, `/rss.xml`);
 English lives under **`/en/`**. Slugs are identical in both, so the counterpart of any page is the
 same path with `/en` added or removed (`alternatePath()` in `src/i18n/index.ts`).
 
@@ -71,10 +74,10 @@ frontmatter (`updated` and `draft` are optional). They render at `/blog/<slug>`,
 - **Platform facts:** cite the Shopify page you checked in a `## Sources` section, and leave out
   anything you cannot verify.
 
-## Shutdown
+## The old app
 
-The app shut down on December 24, 2026 and is off the App Store. Every page shows the notice from
-`t.shutdown` (`src/i18n/ui.ts`); don't add install links.
+Optimalify Customer Account shut down on December 24, 2026 and is off the App Store. Every page except
+the home page shows the notice from `t.shutdown` (`src/i18n/ui.ts`); don't add install links.
 
 ## Deploying
 

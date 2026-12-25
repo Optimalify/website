@@ -2,6 +2,7 @@ import {SITE} from '../config';
 import {getHelp, getPosts, slugOf} from '../utils/blog';
 import {withLocale, type Locale} from '../i18n';
 import {ui} from '../i18n/ui';
+import {guides, templates, verdicts} from '../data/guides';
 
 /**
  * llms.txt — a machine-readable index of the Help Center, pointing at the raw
@@ -20,18 +21,26 @@ export async function llmsTxt(locale: Locale): Promise<Response> {
     .map((p) => `- [${p.data.title}](${abs(`/blog/${slugOf(p.id)}`)}): ${p.data.description}`)
     .join('\n');
 
+  const tool = `## Replace Shopify apps with your own
+
+Use the page: ${SITE.url}/
+
+${guides.map((g) => `- ${g.name}: ${verdicts[g.verdict].label}. ${g.why}`).join('\n')}
+
+Prompt templates for Shopify Shell: ${templates.map((x) => x.name).join(', ')}.`;
+
   const body =
     locale === 'ja'
       ? `# ${SITE.name}
 
 > ${t.siteDescription}
 
-${SITE.name}は、Shopifyの顧客アカウントUI拡張機能（Customer Account UI Extensions）で動作するShopifyアプリです。
-ストア運営者はアプリ管理画面でブロックを設定し、Shopifyの顧客アカウントエディターで顧客アカウントの各ページに配置します。
-テーマのコード編集は不要です。以下のヘルプセンター記事は、URLの末尾に \`.md\` を付けるとMarkdownとして取得できます。
-English version: ${SITE.url}/en/llms.txt
+${tool}
 
-## ヘルプセンター
+## 以前のアプリ（2026年12月24日に終了）
+
+Optimalify Customer Accountのヘルプ記事です。URLの末尾に \`.md\` を付けるとMarkdownとして取得できます。
+English version: ${SITE.url}/en/llms.txt
 
 ${docs}
 
@@ -41,21 +50,19 @@ ${posts}
 
 ## その他
 
-- [ヘルプセンター トップ](${abs('/help/index.md')}): すべてのガイドと、各ブロックの表示場所
-- [ホーム](${abs('/')}): 製品概要とよくある質問
 - サポート: ${SITE.supportEmail}
 `
       : `# ${SITE.name}
 
 > ${t.siteDescription}
 
-${SITE.name} is a Shopify app built on Customer Account UI Extensions. Merchants configure
-blocks in the app admin, then place them on their customer account pages in Shopify's
-customer account editor — no theme code. Every Help Center article below is available as
-Markdown by appending \`.md\` to its URL.
-日本語版: ${SITE.url}/llms.txt
+${tool}
 
-## Help Center
+## Our old app (closed December 24, 2026)
+
+Help Center articles for Optimalify Customer Account. Each one is available as Markdown by
+appending \`.md\` to its URL.
+日本語版: ${SITE.url}/llms.txt
 
 ${docs}
 
@@ -65,8 +72,6 @@ ${posts}
 
 ## Optional
 
-- [Help Center index](${abs('/help/index.md')}): all guides, and where each block appears
-- [Home](${abs('/')}): product overview and FAQ
 - Support: ${SITE.supportEmail}
 `;
   return new Response(body, {headers: {'content-type': 'text/plain; charset=utf-8'}});

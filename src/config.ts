@@ -3,9 +3,9 @@ export const SITE = {
   name: 'Optimalify',
   domain: 'optimalify.org',
   url: 'https://optimalify.org',
-  tagline: 'Meet customers where they sign in',
+  tagline: 'Replace Shopify apps with your own',
   description:
-    'Optimalify adds announcement banners, profile fields, trust badges, payment icons and support ' +
-    "contact links to your Shopify customer account pages — no theme code.",
+    'List the Shopify apps you use, see which ones you could replace with your own in Shopify Shell, ' +
+    'and copy the prompt for each.',
   supportEmail: 'mia@optimalify.org',
 } as const;

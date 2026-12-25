@@ -1,272 +1,424 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AccountMock from '../components/AccountMock.astro';
 import {SITE} from '../config';
-import {withLocale, type Locale} from '../i18n';
-import {home} from '../i18n/home';
 import {ui} from '../i18n/ui';
+import {APP_TOKEN, buildPrompt, guides, plans, sources, steps, templates, verdicts} from '../data/guides';
 
-interface Props {
-  locale: Locale;
-}
-const {locale} = Astro.props;
-const c = home[locale];
-const L = (path: string) => withLocale(path, locale);
-const {blocks, faq: faqCopy} = c;
-const faqs = faqCopy.items;
+const kitMail = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent('Switch kit')}&body=${encodeURIComponent(
+  'The app I want to replace:\nWhat I use it for:\nMy store URL:\n',
+)}`;
 ---
 
-<BaseLayout title={c.title} bare description={ui[locale].siteDescription}>
-  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow on-brand">{c.hero.eyebrow}</span>
-        <h1>{c.hero.h1[0]}<br />{c.hero.h1[1]}</h1>
-        <p class="hero-lede">{c.hero.lede}</p>
-        <div class="hero-cta">
-          <a href={L('/demo')} class="btn btn-on-brand-ghost">{c.hero.demo}</a>
-        </div>
-        <ul class="hero-ticks">
-          {c.hero.ticks.map((x) => <li>{x}</li>)}
-        </ul>
-      </div>
-      <div class="hero-mock">
-        <AccountMock variant="orders" locale={locale} />
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Why now ──────────────────────────────────────────────────────── -->
-  <section class="section why">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">{c.why.eyebrow}</span>
-        <h2>{c.why.h2[0]}<br />{c.why.h2[1]}</h2>
+<BaseLayout title="Optimalify: replace Shopify apps with your own" bare description={ui.en.siteDescription} locale="en" noAlternates home>
+  <div class="tool">
+    <section class="wrap check" id="check">
+      <div class="intro">
+        <h1>Which Shopify apps could you replace with your own?</h1>
         <p class="lede">
-          {c.why.ledeBefore}<a href="https://shopify.dev/changelog/posts/legacy-customer-accounts-are-deprecated" rel="noopener">{c.why.ledeLink}</a>{c.why.ledeAfter}
+          Shopify Shell lets you build small apps by describing them. List the apps you use now, and see
+          what to replace, what to keep and which prompt to paste.
         </p>
+        <h2>Find your apps</h2>
+        <ol class="find">
+          <li><b>Settings → Apps</b> in your Shopify admin lists every installed app.</li>
+          <li><b>Settings → Billing → View current charges</b> shows what they cost you.</li>
+          <li><b>Online Store → Edit theme → App embeds</b> shows which ones run on your storefront.</li>
+        </ol>
       </div>
-      <div class="why-grid">
-        {c.why.items.map((it) => (
-          <article>
-            <h3>{it.h}</h3>
-            <p>{it.p}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
 
-  <!-- ── Blocks ───────────────────────────────────────────────────────── -->
-  <section class="section blocks" id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">{c.blocks.eyebrow}</span>
-        <h2>{c.blocks.h2}</h2>
-        <p class="lede">{c.blocks.lede}</p>
-      </div>
-      <div class="block-grid">
-        {blocks.items.map((b) => (
-          <a class="block-card" href={L(b.href)}>
-            <span class="block-icon">{b.icon}</span>
-            <h3>{b.name}</h3>
-            <p>{b.text}</p>
-            <span class="more">{c.blocks.more}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+      <form class="panel" id="check-form">
+        <label for="apps">Your apps, one per line</label>
+        <textarea id="apps" rows="8" spellcheck="false" autocomplete="off" placeholder={'Judge.me Product Reviews\nKiwi Size Chart\nFAQ page\nBundler'} aria-describedby="apps-note"></textarea>
+        <p class="note" id="apps-note">Your list stays in this browser. We never see it.</p>
+        <div class="row">
+          <button class="btn primary" type="submit">Check my apps</button>
+          <button class="btn btn-ghost" type="button" id="clear" hidden>Clear</button>
+        </div>
+      </form>
+    </section>
 
-  <!-- ── Deep dives ───────────────────────────────────────────────────── -->
-  <section class="section feature alt">
-    <div class="wrap feature-grid">
-      <div class="feature-copy">
-        <span class="eyebrow">{c.trust.eyebrow}</span>
-        <h2>{c.trust.h2}</h2>
-        <p class="lede">{c.trust.lede}</p>
-        <ul class="ticks">
-          {c.trust.ticks.map((x) => <li>{x}</li>)}
-        </ul>
-        <a href={L('/help/trust-badges')} class="text-link">{c.trust.link}</a>
+    <section class="wrap" id="guides">
+      <div class="bar">
+        <h2 id="guides-h" tabindex="-1">Guides by type of app</h2>
+        <span class="copy" id="plan-copy" hidden>
+          <button class="btn btn-ghost small" type="button" id="copy-plan">Copy my plan</button>
+          <span class="tip" role="status"></span>
+        </span>
       </div>
-      <div class="feature-mock"><AccountMock variant="status" locale={locale} /></div>
-    </div>
-  </section>
+      <p class="sub" id="guides-sub" role="status">Open one to see what to save, the prompt to paste and what to test.</p>
 
-  <section class="section feature">
-    <div class="wrap feature-grid reverse">
-      <div class="feature-copy">
-        <span class="eyebrow">{c.profile.eyebrow}</span>
-        <h2>{c.profile.h2}</h2>
-        <p class="lede">{c.profile.lede}</p>
-        <ul class="ticks">
-          {c.profile.ticks.map((x) => <li>{x}</li>)}
-        </ul>
-        <a href={L('/help/profile')} class="text-link">{c.profile.link}</a>
+      <div id="unknown" hidden>
+        <p><b>We don’t recognize these.</b> Choose the closest type.</p>
+        <ul></ul>
       </div>
-      <div class="feature-mock"><AccountMock variant="profile" locale={locale} /></div>
-    </div>
-  </section>
 
-  <!-- ── How it works ─────────────────────────────────────────────────── -->
-  <section class="section how" id="how">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">{c.how.eyebrow}</span>
-        <h2>{c.how.h2}</h2>
-        <p class="lede">{c.how.lede}</p>
-      </div>
-      <ol class="steps">
-        {c.how.steps.map((st, n) => (
-          <li>
-            <span class="num">{n + 1}</span>
-            <h3>{st.h}</h3>
-            <p set:html={st.p} />
-          </li>
-        ))}
-      </ol>
-      <p class="how-foot">
-        {c.how.footBefore}<a href={L('/help/add-blocks-in-editor')}>{c.how.footLink}</a>{c.how.footAfter}
-      </p>
-    </div>
-  </section>
-
-  <!-- ── FAQ ──────────────────────────────────────────────────────────── -->
-  <section class="section faq" id="faq">
-    <div class="wrap faq-wrap">
-      <div class="section-head">
-        <span class="eyebrow">{c.faq.eyebrow}</span>
-        <h2>{c.faq.h2}</h2>
-      </div>
-      <div class="faq-list">
-        {faqs.map((f) => (
-          <details>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
+      <div class="guides">
+        {guides.map((g) => (
+          <details class="guide" data-id={g.id} data-name={g.name}>
+            <summary>
+              <span class="g-name"><span class="g-title">{g.name}</span><span class="g-type"></span></span>
+              <span class={`badge ${g.verdict}`}>{verdicts[g.verdict].label}</span>
+            </summary>
+            <div class="g-body">
+              <p class="why">{g.why}</p>
+              <h3>{g.prompt ? 'Save this first' : 'Keep a backup of'}</h3>
+              <ul class="save">{g.save.map((s) => <li>{s}</li>)}</ul>
+              {g.prompt && (
+                <Fragment>
+                  <div class="bar">
+                    <h3>Paste this in Shell</h3>
+                    <span class="copy">
+                      <button class="btn btn-ghost small" type="button" command="--copy" commandfor={`p-${g.id}`}>
+                        Copy prompt<span class="sr"> for {g.name}</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id={`p-${g.id}`} class="prompt" tabindex="0">{buildPrompt(g.prompt)}</pre>
+                </Fragment>
+              )}
+            </div>
           </details>
         ))}
       </div>
-      <p class="faq-foot">
-        {c.faq.footBefore}<a href={L('/help/faq-troubleshooting')}>{c.faq.footLink}</a>{c.faq.footAfter}
-        <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>{locale === 'en' ? '.' : ''}
-      </p>
-    </div>
-  </section>
+      <dl class="legend">
+        {Object.entries(verdicts).map(([k, v]) => <div><dt class={`badge ${k}`}>{v.label}</dt><dd>{v.note}</dd></div>)}
+      </dl>
+    </section>
 
-  <script
-    type="application/ld+json"
-    set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: {'@type': 'Answer', text: f.a},
-      })),
-    })}
-  />
+    <section class="wrap" id="steps">
+      <h2>How to switch one app</h2>
+      <p class="sub">Do one app at a time, and cancel nothing until the new one passes your checks.</p>
+      <ol class="steps">
+        {steps.map((s) => <li><h3>{s.h}</h3><p>{s.p}</p></li>)}
+      </ol>
+      <p class="note">
+        Shell is an experimental app from Shopify, in English, for Mac and web.
+        Shopify Support doesn’t cover it yet. Our prompts are starting points and we can’t promise what Shell builds
+        from them, so always test in a draft.
+        <a href="https://shell.shopify.com/" rel="noopener">Open Shell</a>
+      </p>
+    </section>
+
+    <section class="wrap" id="templates">
+      <h2>Templates for Shell</h2>
+      <p class="sub">One for each moment of the switch. Fill in the [brackets] before you send.</p>
+      <div class="guides">
+        {templates.map((t) => (
+          <details class="guide">
+            <summary><span class="g-name"><span class="g-title">{t.name}</span><span class="g-type">{t.when}</span></span></summary>
+            <div class="g-body">
+              <div class="bar end">
+                <span class="copy">
+                  <button class="btn btn-ghost small" type="button" command="--copy" commandfor={t.id}>
+                    Copy template<span class="sr">: {t.name}</span>
+                  </button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre id={t.id} class="prompt" tabindex="0">{t.text}</pre>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap" id="pricing">
+      <h2>Free and paid</h2>
+      <p class="sub">Everything on this page is free. The kit does the work that needs access to your store.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <ul>{plans.free.map((x) => <li>{x}</li>)}</ul>
+          <a class="btn btn-ghost" href="#check">Check my apps</a>
+        </div>
+        <div class="plan">
+          <h3>Switch kit <span class="badge soon">Not on sale yet</span></h3>
+          <p class="price">{plans.price} <span>once, for each app you switch</span></p>
+          <ul>{plans.kit.map((x) => <li>{x}</li>)}</ul>
+          <a class="btn primary" href={kitMail}>Email us the app you want to switch</a>
+          <p class="note">We’re deciding what to build first. You pay nothing now, and the price may change.</p>
+        </div>
+      </div>
+      <p class="note sources">
+        Checked on December 25, 2026:
+        {sources.map((s, i) => <Fragment>{i > 0 && ', '}<a href={s.href} rel="noopener">{s.label}</a></Fragment>)}.
+      </p>
+    </section>
+  </div>
 </BaseLayout>
 
+<script is:inline define:vars={{APP_TOKEN}}>window.__appToken = APP_TOKEN;</script>
+<script>
+  import {matchType, parseApps} from '../data/matchers';
+
+  const KEY = 'optimalify-apps';
+  const token: string = (window as any).__appToken;
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const input = $<HTMLTextAreaElement>('#apps');
+  const clear = $<HTMLButtonElement>('#clear');
+  const heading = $('#guides-h');
+  const sub = $('#guides-sub');
+  const unknown = $('#unknown');
+  const planCopy = $('#plan-copy');
+  const cards = [...document.querySelectorAll<HTMLDetailsElement>('.guide[data-id]')];
+  const intro = {heading: heading.textContent!, sub: sub.textContent!};
+  const prompts = new Map(cards.map((c) => [c, c.querySelector('.prompt')?.textContent ?? '']));
+
+  /** Types the merchant picked by hand, by app name. */
+  let picked: Record<string, string> = {};
+
+  const save = () => {
+    try {
+      if (input.value.trim()) localStorage.setItem(KEY, JSON.stringify({text: input.value, picked}));
+      else localStorage.removeItem(KEY);
+    } catch { /* private mode: the page still works */ }
+  };
+
+  function show(card: HTMLDetailsElement, names: string[] | null) {
+    const type = card.dataset.name!;
+    card.hidden = names !== null && names.length === 0;
+    const mine = names?.length ? names.join(', ') : '';
+    card.querySelector('.g-title')!.textContent = mine || type;
+    card.querySelector('.g-type')!.textContent = mine ? type : '';
+    const pre = card.querySelector('.prompt');
+    // split/join, not replace: an app name may contain "$&"
+    if (pre) pre.textContent = mine ? prompts.get(card)!.split(token).join(names!.join(' and ')) : prompts.get(card)!;
+  }
+
+  function reset() {
+    cards.forEach((c) => show(c, null));
+    heading.textContent = intro.heading;
+    sub.textContent = intro.sub;
+    unknown.hidden = planCopy.hidden = clear.hidden = true;
+  }
+
+  function render() {
+    const apps = parseApps(input.value);
+    if (!apps.length) return reset();
+    const byType = new Map<string, string[]>();
+    const lost: string[] = [];
+    for (const app of apps) {
+      const id = picked[app] || matchType(app);
+      if (id) byType.set(id, [...(byType.get(id) ?? []), app]);
+      else lost.push(app);
+    }
+    cards.forEach((c) => show(c, byType.get(c.dataset.id!) ?? []));
+
+    const count = (v: string) => cards
+      .filter((c) => c.querySelector(`.badge.${v}`))
+      .reduce((n, c) => n + (byType.get(c.dataset.id!)?.length ?? 0), 0);
+    heading.textContent = 'Your apps';
+    sub.textContent = [
+      [count('first'), 'to try first'], [count('careful'), 'to test carefully'],
+      [count('keep'), 'to keep for now'], [lost.length, 'not recognized'],
+    ].filter(([n]) => n).map((x) => x.join(' ')).join(', ') + '.';
+
+    const ul = unknown.querySelector('ul')!;
+    ul.replaceChildren(...lost.map((app, i) => {
+      const li = document.createElement('li');
+      const label = document.createElement('label');
+      const select = document.createElement('select');
+      select.id = `type-${i}`;
+      label.htmlFor = select.id;
+      label.textContent = app;
+      select.append(new Option('Choose a type', ''), ...cards.map((c) => new Option(c.dataset.name!, c.dataset.id!)));
+      select.addEventListener('change', () => {
+        if (!select.value) return;
+        picked[app] = select.value;
+        save();
+        render();
+        heading.focus({preventScroll: true});
+      });
+      li.append(label, select);
+      return li;
+    }));
+    unknown.hidden = lost.length === 0;
+    planCopy.hidden = byType.size === 0;
+    clear.hidden = false;
+  }
+
+  $('#check-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!parseApps(input.value).length) { reset(); save(); input.focus(); return; }
+    render();
+    save();
+    heading.focus({preventScroll: true});
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('#guides').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+  });
+  clear.addEventListener('click', () => {
+    input.value = '';
+    picked = {};
+    save();
+    reset();
+    input.focus();
+  });
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (typeof saved?.text === 'string') {
+      input.value = saved.text;
+      picked = saved.picked ?? {};
+      render();
+    }
+  } catch { /* unreadable: start empty */ }
+
+  // ── Copy ──
+  const timers = new WeakMap<Element, number>();
+  let last = '';
+  function report(button: HTMLElement, ok: boolean) {
+    const tip = button.nextElementSibling as HTMLElement;
+    clearTimeout(timers.get(button));
+    let message = ok ? 'Copied' : 'Copy failed';
+    if (message === last) message += '\u00A0'; // VoiceOver skips a repeated message
+    last = message;
+    tip.textContent = '';
+    requestAnimationFrame(() => { tip.textContent = message; tip.dataset.on = ''; });
+    timers.set(button, window.setTimeout(() => { delete tip.dataset.on; tip.textContent = ''; }, 2000));
+  }
+  async function copy(button: HTMLElement, text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      report(button, true);
+    } catch {
+      report(button, false);
+    }
+  }
+  if ('CommandEvent' in window) {
+    document.addEventListener('command', (e: any) => {
+      if (e.command === '--copy') copy(e.source, e.target.textContent.trim());
+    }, true);
+  } else {
+    document.addEventListener('click', (e) => {
+      const button = (e.target as Element).closest<HTMLElement>('button[command="--copy"]');
+      const target = button && document.getElementById(button.getAttribute('commandfor')!);
+      if (target) copy(button, target.textContent!.trim());
+    });
+  }
+  $('#copy-plan').addEventListener('click', (e) => {
+    const text = (c: Element, s: string) => c.querySelector(s)?.textContent?.trim() ?? '';
+    const plan = cards.filter((c) => !c.hidden).map((c) => [
+      `## ${text(c, '.g-title')} (${text(c, '.g-type')}): ${text(c, '.badge')}`,
+      text(c, '.why'),
+      `${text(c, 'h3')}:\n${[...c.querySelectorAll('.save li')].map((li) => `- ${li.textContent}`).join('\n')}`,
+      ...(c.querySelector('.prompt') ? [`Prompt:\n\n${text(c, '.prompt')}`] : []),
+    ].join('\n\n'));
+    copy(e.currentTarget as HTMLElement, `# My app plan\n\n${plan.join('\n\n')}\n`);
+  });
+</script>
+
 <style>
-  /* ── Hero ── */
-  .hero { background: var(--brand-gradient); color: #fff; padding: 76px 0 96px; overflow: hidden; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .hero-grid > *, .feature-grid > * { min-width: 0; }
-  .hero h1 { margin: 20px 0 18px; }
-  .hero-lede { font-size: 1.16rem; color: rgba(255, 255, 255, 0.9); max-width: 46ch; line-height: 1.6; }
-  .eyebrow.on-brand { background: rgba(255, 255, 255, 0.16); color: #fff; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .hero-ticks { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 28px 0 0; }
-  .hero-ticks li { font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); display: flex; align-items: center; gap: 7px; }
-  .hero-ticks li::before { content: '✓'; font-weight: 700; color: #fff; }
-  .hero-mock { max-width: 520px; justify-self: end; width: 100%; }
+  .tool { color-scheme: light dark; padding-bottom: 40px; }
+  .tool section { padding-block: 40px; scroll-margin-top: 66px; }
+  .tool h1 { font-size: clamp(2rem, 4.4vw, 3rem); text-wrap: balance; }
+  .tool h2 { font-size: 1.5rem; scroll-margin-top: 90px; }
+  .tool h2:focus { outline: none; }
+  .tool h3 { font-size: 1rem; }
+  .sub { color: var(--muted); margin: 8px 0 20px; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [hidden] { display: none !important; }
 
-  /* ── Why ── */
-  .why { background: var(--page); }
-  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .why-grid article {
-    background: var(--surface-2); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 26px 24px;
+  /* ── Check ── */
+  .check { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
+  .tool .check { padding-top: 56px; }
+  .check > * { min-width: 0; }
+  .check .lede { margin: 18px 0 32px; }
+  .check h2 { font-size: 1.1rem; }
+  .find { margin: 12px 0 0; padding-left: 1.3em; display: grid; gap: 8px; color: var(--ink-2); }
+  .panel { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .panel label { font-weight: 650; }
+  textarea, select {
+    font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line-strong); border-radius: 10px;
   }
-  .why-grid h3 { margin-bottom: 10px; }
-  .why-grid p { color: var(--muted); font-size: 0.97rem; }
+  textarea { display: block; width: 100%; margin: 10px 0 8px; padding: 12px 14px; line-height: 1.6; resize: vertical; }
+  textarea::placeholder { color: var(--muted); opacity: 1; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn { font-family: inherit; }
+  .primary { background: #4f46e5; color: #fff; }
+  .primary:hover { background: #4338ca; }
+  .small { padding: 8px 16px; font-size: 0.9rem; min-height: 40px; }
 
-  /* ── Blocks ── */
-  .blocks { background: var(--surface-2); border-block: 1px solid var(--line); }
-  .block-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .block-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 26px 24px 22px; display: flex; flex-direction: column; gap: 10px;
-    color: inherit; box-shadow: var(--shadow-sm);
-    transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+  /* ── Guides and templates ── */
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .bar.end { justify-content: flex-end; }
+  .guides { border-top: 1px solid var(--line); }
+  .guide { border-bottom: 1px solid var(--line); }
+  .guide summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 4px; cursor: pointer; list-style: none;
   }
-  .block-card:hover {
-    text-decoration: none; transform: translateY(-3px);
-    box-shadow: var(--shadow-md); border-color: var(--brand-500);
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide summary::before { content: '+'; flex: none; width: 1em; color: var(--brand-600); font-size: 1.3rem; line-height: 1; text-align: center; }
+  .guide[open] summary::before { content: '–'; }
+  .guide summary:hover .g-title { color: var(--brand-600); }
+  .g-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .g-title { font-weight: 650; }
+  .g-type { display: block; color: var(--muted); font-size: 0.9rem; }
+  .g-type:empty { display: none; }
+  .g-body { padding: 4px 4px 28px calc(1.3rem + 20px); }
+  .g-body h3 { margin: 20px 0 8px; }
+  .g-body .bar h3 { margin: 0; }
+  .g-body > .bar { margin: 20px 0 10px; }
+  .g-body > .bar.end { margin-top: 0; }
+  .save { margin: 0; padding-left: 1.2em; color: var(--ink-2); }
+  .prompt {
+    margin: 0; padding: 18px 20px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+    font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere;
   }
-  .block-icon {
-    width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft);
-    display: grid; place-items: center; font-size: 20px; margin-bottom: 4px;
+  .badge { flex: none; padding: 3px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 650; white-space: nowrap; }
+  .first { background: var(--success-soft); color: var(--success-ink); }
+  .careful { background: var(--warn-soft); color: var(--warn-ink); }
+  .keep, .soon { background: var(--surface-3); color: var(--ink-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 20px 0 0; font-size: 0.9rem; color: var(--muted); }
+  .legend div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .legend dd { margin: 0; }
+  #unknown { background: var(--accent-soft); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 20px; }
+  #unknown ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+  #unknown :global(li) { display: grid; grid-template-columns: 1fr minmax(0, 260px); gap: 12px; align-items: center; }
+  #unknown :global(label) { overflow-wrap: anywhere; min-width: 0; }
+  #unknown :global(select) {
+    min-height: 44px; width: 100%; padding: 0 10px; font: inherit; font-size: 1rem;
+    color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px;
   }
-  .block-card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
-  .more { color: var(--brand-600); font-weight: 600; font-size: 0.9rem; margin-top: 6px; }
 
-  /* ── Feature deep dives ── */
-  .feature.alt { background: var(--page); }
-  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  .feature-grid.reverse .feature-copy { order: 2; }
-  .feature-copy h2 { margin: 18px 0 16px; }
-  .feature-mock { max-width: 500px; width: 100%; }
-  .ticks { list-style: none; padding: 0; margin: 24px 0 26px; display: grid; gap: 11px; }
-  .ticks li { display: flex; gap: 11px; color: var(--ink-2); font-size: 0.97rem; }
-  .ticks li::before {
-    content: '✓'; color: var(--brand-600); font-weight: 800; flex: 0 0 auto;
+  .copy { position: relative; display: inline-flex; }
+  .tip {
+    position: absolute; right: calc(100% + 8px); top: 50%; translate: 0 -50%;
+    font-size: 0.86rem; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+    opacity: 0; transition: opacity .15s; pointer-events: none;
   }
-  .text-link { font-weight: 600; }
+  .tip[data-on] { opacity: 1; }
 
-  /* ── How ── */
-  .how { background: var(--surface-2); border-block: 1px solid var(--line); }
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; counter-reset: s; }
-  .steps li {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 30px 28px; position: relative;
-  }
-  .num {
-    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
-    background: var(--brand-gradient); color: #fff; font-weight: 750; margin-bottom: 16px;
-  }
-  .steps h3 { margin-bottom: 8px; }
-  .steps p { color: var(--muted); font-size: 0.97rem; }
-  .how-foot { text-align: center; margin-top: 28px; color: var(--muted); font-size: 0.95rem; }
+  /* ── Steps ── */
+  .steps { margin: 0 0 24px; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 36px; }
+  .steps li { counter-increment: s; min-width: 0; }
+  .steps h3::before { content: counter(s) '. '; color: var(--brand-600); }
+  .steps p { color: var(--ink-2); font-size: 0.97rem; margin-top: 4px; }
 
-  /* ── FAQ ── */
-  .faq-wrap { max-width: 760px; }
-  .faq-list { display: grid; gap: 10px; }
-  .faq-list details {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 4px 22px;
-  }
-  .faq-list summary {
-    cursor: pointer; list-style: none; padding: 16px 0; font-weight: 650;
-    display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  }
-  .faq-list summary::-webkit-details-marker { display: none; }
-  .faq-list summary::after { content: '+'; color: var(--brand-600); font-size: 1.3rem; font-weight: 500; }
-  .faq-list details[open] summary::after { content: '–'; }
-  .faq-list details p { color: var(--muted); font-size: 0.97rem; padding: 0 0 18px; margin-top: -2px; }
-  .faq-foot { text-align: center; margin-top: 26px; color: var(--muted); font-size: 0.93rem; }
+  /* ── Plans ── */
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .plan { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .plan h3 { font-size: 1.15rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .price { font-size: 2rem; font-weight: 750; line-height: 1.2; }
+  .price span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+  .plan ul { margin: 0; padding-left: 1.2em; color: var(--ink-2); flex: 1; display: grid; gap: 6px; align-content: start; }
+  .plan .btn { white-space: normal; text-align: center; }
+  .sources { margin-top: 24px; }
 
-  @media (max-width: 960px) {
-    .hero-grid, .feature-grid { grid-template-columns: 1fr; gap: 44px; }
-    .feature-grid.reverse .feature-copy { order: 0; }
-    .hero-mock, .feature-mock { justify-self: start; max-width: 560px; }
-    .why-grid, .block-grid { grid-template-columns: 1fr 1fr; }
-    .steps { grid-template-columns: 1fr; }
+  @media (max-width: 860px) {
+    .check, .plans { grid-template-columns: 1fr; gap: 28px; }
+    .steps { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 640px) {
-    .hero { padding: 56px 0 68px; }
-    .why-grid, .block-grid { grid-template-columns: 1fr; }
+  @media (max-width: 560px) {
+    .tool .check { padding-top: 32px; }
+    .steps { grid-template-columns: 1fr; gap: 20px; }
+    .g-body { padding-left: 4px; }
+    .guide summary { gap: 10px; }
+    #unknown :global(li) { grid-template-columns: 1fr; gap: 4px; }
   }
+  @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
 </style>
