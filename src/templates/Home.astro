@@ -96,7 +96,10 @@ const kitMail = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent('Switc
         Shell is an experimental app from Shopify, in English, for Mac and web.
         Shopify Support doesn’t cover it yet. Our prompts are starting points and we can’t promise what Shell builds
         from them, so always test in a draft.
-        <a href="https://shell.shopify.com/" rel="noopener">Open Shell</a>
+      </p>
+      <p class="shell-links">
+        <a class="btn primary" href="https://shell.shopify.com/" target="_blank" rel="noopener">Open Shell on the web</a>
+        <a class="btn btn-ghost" href="https://shell.app/" target="_blank" rel="noopener">Get the Mac app</a>
       </p>
     </section>
 
@@ -396,6 +399,7 @@ const kitMail = `mailto:${SITE.supportEmail}?subject=${encodeURIComponent('Switc
   /* ── Steps ── */
   .steps { margin: 0 0 24px; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 36px; }
   .steps li { counter-increment: s; min-width: 0; }
+  .shell-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
   .steps h3::before { content: counter(s) '. '; color: var(--brand-600); }
   .steps p { color: var(--ink-2); font-size: 0.97rem; margin-top: 4px; }
 

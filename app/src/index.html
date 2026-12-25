@@ -10,23 +10,39 @@
   </head>
   <body>
     <s-page heading="Switch to Shell">
-      <s-button slot="primary-action" variant="primary" id="copy-plan" disabled>Copy my plan</s-button>
       <s-banner id="problem" tone="warning" hidden></s-banner>
+
+      <s-section heading="Get Shopify Shell" id="get-shell">
+        <s-stack gap="base">
+          <s-paragraph>
+            Shell is an experimental app by Shopify where you build your own apps in a chat. Sign in with your Shopify
+            account. Changes start as a draft, and go live when you apply them.
+          </s-paragraph>
+          <s-stack direction="inline" gap="small">
+            <s-button variant="primary" href="https://shell.shopify.com/" target="_blank">Open Shell on the web</s-button>
+            <s-button href="https://shell.app/" target="_blank">Get the Mac app</s-button>
+            <s-button variant="tertiary" id="has-shell">I already have it</s-button>
+          </s-stack>
+        </s-stack>
+      </s-section>
 
       <s-section heading="Your apps">
         <s-stack gap="base">
           <s-paragraph id="scan-note">Looking for apps in your live theme…</s-paragraph>
-          <s-text-area id="apps" label="Add apps that don’t run in your theme" rows="4" placeholder="One app per line"
+          <s-text-area id="apps" label="Add apps that don’t run in your theme" rows="4" placeholder="One app per line, such as FAQ page"
             details="Settings > Apps lists every app you have installed. Your list stays in this browser."></s-text-area>
-          <s-button-group>
-            <s-button slot="secondary-actions" id="check">Check these apps</s-button>
-            <s-button slot="secondary-actions" id="rescan">Scan the theme again</s-button>
-          </s-button-group>
+          <s-stack direction="inline"><s-button id="rescan">Scan the theme again</s-button></s-stack>
         </s-stack>
       </s-section>
 
       <s-section heading="Your plan" id="plan-section">
-        <s-stack gap="base" id="plan"><s-spinner accessibilityLabel="Loading"></s-spinner></s-stack>
+        <s-stack gap="base">
+          <s-grid gridTemplateColumns="1fr auto" gap="base" alignItems="center">
+            <s-text id="progress" color="subdued"></s-text>
+            <s-button id="copy-plan" disabled>Copy my plan</s-button>
+          </s-grid>
+          <s-stack gap="base" id="plan"><s-spinner accessibilityLabel="Loading"></s-spinner></s-stack>
+        </s-stack>
       </s-section>
 
       <s-section heading="How to switch one app">
@@ -39,7 +55,7 @@
 
       <s-section heading="Good to know">
         <s-paragraph>
-          The prompts are starting points for Shopify Shell, an experimental app by Shopify. We can’t promise what it builds
+          The prompts are starting points for <s-link href="https://shell.app/" target="_blank">Shopify Shell</s-link>, an experimental app by Shopify. We can’t promise what it builds
           from them. Test in a draft, and keep your current app until the new one passes every check.
         </s-paragraph>
         <s-paragraph>
