@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://optimalify.org/sitemap-index.xml
