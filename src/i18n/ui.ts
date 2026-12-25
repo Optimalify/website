@@ -7,14 +7,13 @@ export interface Ui {
   footNote: string;
   /** Site-wide notice; the support mailto link sits between the two halves. */
   shutdown: {before: string; after: string};
-  nav: {features: string; how: string; demo: string; blog: string; help: string};
+  nav: {check: string; guides: string; templates: string; pricing: string};
   homeLabel: string;
   switcherLabel: string;
   langBar: {text: string; link: string; dismiss: string};
   foot: {
-    product: string; features: string; how: string; demo: string; faq: string;
-    blog: string; helpCenter: string; gettingStarted: string; addBlocks: string;
-    allGuides: string; contact: string; notAffiliated: string; legal: string;
+    tool: string; oldApp: string; blog: string; helpCenter: string;
+    contact: string; notAffiliated: string; legal: string;
   };
   help: {
     title: string; navLabel: string; back: string; viewMarkdown: string; needHand: string;
@@ -31,24 +30,22 @@ export interface Ui {
 
 export const ui: Record<Locale, Ui> = {
   ja: {
-    tagline: '顧客がログインする場所で、お客様に出会う',
+    tagline: 'Shopifyアプリを自作アプリに置き換える',
     siteDescription:
-      'Optimalify Customer Accountは2026年12月24日にサービスを終了したShopifyアプリです。' +
-      'Shopifyの顧客アカウントページに、お知らせバナー、プロフィール項目、信頼バッジなどを追加するアプリです。',
+      '利用中のShopifyアプリのうち、Shopify Shellで自作したアプリに置き換えられるものを確認し、' +
+      'アプリごとのプロンプトをコピーできます。',
     footNote:
-      'Shopifyの新しい顧客アカウント向けのブロック。お知らせバナー、プロフィール項目、信頼バッジ、決済アイコン、お問い合わせ先などを追加できます。',
+      '利用中のShopifyアプリを、Shopify Shellで自作したアプリに置き換えるためのガイドです（英語）。',
     shutdown: {
       before: 'Optimalify Customer Accountは2026年12月24日にサービスを終了しました。ご不明な点は、',
       after: ' までメールでお問い合わせください。',
     },
-    nav: {features: '機能', how: '使い方', demo: 'デモ', blog: 'ブログ', help: 'ヘルプセンター'},
+    nav: {check: 'アプリを確認', guides: 'ガイド', templates: 'テンプレート', pricing: '料金'},
     homeLabel: 'Optimalify ホーム',
     switcherLabel: '言語を選択',
     langBar: {text: 'This page is also available in English.', link: 'View in English', dismiss: '閉じる'},
     foot: {
-      product: 'プロダクト', features: '機能', how: '使い方', demo: 'デモ', faq: 'よくある質問',
-      blog: 'ブログ', helpCenter: 'ヘルプセンター',
-      gettingStarted: 'はじめに', addBlocks: 'ブロックの追加', allGuides: 'すべてのガイド',
+      tool: 'ツール（英語）', oldApp: '以前のアプリ（終了）', blog: 'ブログ', helpCenter: 'ヘルプセンター',
       contact: 'お問い合わせ', notAffiliated: 'Shopify Inc. とは提携していません', legal: '運営者情報',
     },
     help: {
@@ -84,24 +81,22 @@ export const ui: Record<Locale, Ui> = {
     dateLocale: 'ja-JP',
   },
   en: {
-    tagline: 'Meet customers where they sign in',
+    tagline: 'Replace Shopify apps with your own',
     siteDescription:
-      'Optimalify Customer Account was a Shopify app that shut down on December 24, 2026. ' +
-      'It added banners, profile fields, trust badges and more to customer account pages.',
+      'List the Shopify apps you use, see which ones you could replace with your own in Shopify Shell, ' +
+      'and copy the prompt for each.',
     footNote:
-      'Blocks for Shopify’s new customer accounts — announcement banners, profile fields, trust badges, payment icons and support contact.',
+      'Guides and prompts for replacing Shopify apps with ones you build in Shopify Shell.',
     shutdown: {
       before: 'Optimalify Customer Account shut down on December 24, 2026. If it is still installed on your store, you can uninstall it. Questions? Email ',
       after: '.',
     },
-    nav: {features: 'Features', how: 'How it works', demo: 'Demo', blog: 'Blog', help: 'Help Center'},
+    nav: {check: 'Check my apps', guides: 'Guides', templates: 'Templates', pricing: 'Pricing'},
     homeLabel: 'Optimalify home',
     switcherLabel: 'Choose language',
     langBar: {text: 'このページは日本語でもご覧いただけます。', link: '日本語で見る', dismiss: 'Dismiss'},
     foot: {
-      product: 'Product', features: 'Features', how: 'How it works', demo: 'Demo', faq: 'FAQ',
-      blog: 'Blog', helpCenter: 'Help Center',
-      gettingStarted: 'Getting started', addBlocks: 'Add blocks', allGuides: 'All guides',
+      tool: 'Tool', oldApp: 'Our old app (closed)', blog: 'Blog', helpCenter: 'Help Center',
       contact: 'Contact', notAffiliated: 'Not affiliated with Shopify Inc.', legal: 'Legal notice',
     },
     help: {
@@ -131,7 +126,7 @@ export const ui: Record<Locale, Ui> = {
       title: 'Page not found',
       description: 'That page doesn’t exist.',
       heading: 'That page doesn’t exist',
-      body: 'It may have moved. Try the <a href="/en/help">Help Center</a>, or head back <a href="/en/">home</a>.',
+      body: 'It may have moved. Try the <a href="/en/help">Help Center</a>, or head back <a href="/">home</a>.',
       still: 'Still lost?',
     },
     dateLocale: 'en-US',

@@ -82,8 +82,8 @@ function rehypeWrapTables() {
 export default defineConfig({
   site: 'https://optimalify.org',
   trailingSlash: 'ignore',
-  // The founding merchants offer ended; static output turns these into meta-refresh pages.
-  redirects: {'/founding': '/', '/en/founding': '/en/'},
+  // The home page is English only, at `/`. Static output turns these into meta-refresh pages.
+  redirects: {'/en': '/', '/founding': '/', '/en/founding': '/', '/demo': '/', '/en/demo': '/'},
   // Japanese is the default and lives at `/`; English lives under `/en/`.
   i18n: {
     defaultLocale: 'ja',

@@ -21,6 +21,8 @@ interface Props {
   locale?: 'ja' | 'en';
   /** Page has no counterpart in the other locale (404): skip hreflang and the switcher target. */
   noAlternates?: boolean;
+  /** The home page: no notice about the old app. */
+  home?: boolean;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   tags = [],
   locale: forcedLocale,
   noAlternates = false,
+  home = false,
 } = Astro.props;
 const locale = forcedLocale ?? localeFromPath(Astro.url.pathname);
 const t = ui[locale];
@@ -80,35 +83,40 @@ const ogImage = new URL('/img/og.png', SITE.url).href;
     <meta name="theme-color" content="#4f46e5" />
   </head>
   <body>
-    <p class="shutdown-notice">
-      {t.shutdown.before}<a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>{t.shutdown.after}
-    </p>
-    <div class="lang-bar" id="lang-bar" hidden data-page={locale}>
-      <span>{t.langBar.text}</span>
-      <a href={switchHref} hreflang={htmlLang[other]} lang={htmlLang[other]} data-lang-pick>{t.langBar.link}</a>
-      <button type="button" id="lang-bar-close" aria-label={t.langBar.dismiss}>×</button>
-    </div>
+    {!home && (
+      <p class="shutdown-notice">
+        {t.shutdown.before}<a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>{t.shutdown.after}
+      </p>
+    )}
+    {!noAlternates && (
+      <div class="lang-bar" id="lang-bar" hidden data-page={locale}>
+        <span>{t.langBar.text}</span>
+        <a href={switchHref} hreflang={htmlLang[other]} lang={htmlLang[other]} data-lang-pick>{t.langBar.link}</a>
+        <button type="button" id="lang-bar-close" aria-label={t.langBar.dismiss}>×</button>
+      </div>
+    )}
     <header class="site-head">
       <div class="wrap head-inner">
-        <a href={L('/')} class="brand" aria-label={t.homeLabel}>
+        <a href="/" class="brand" aria-label={t.homeLabel}>
           <Logo size={30} />
           <span>{SITE.name}</span>
         </a>
         <nav class="head-nav">
-          <a href={L('/#features')}>{t.nav.features}</a>
-          <a href={L('/#how')}>{t.nav.how}</a>
-          <a href={L('/demo')}>{t.nav.demo}</a>
-          <a href={L('/blog')}>{t.nav.blog}</a>
-          <a href={L('/help')}>{t.nav.help}</a>
-          <span class="lang-switch" role="group" aria-label={t.switcherLabel}>
-            {locales.map((l) => (
-              l === locale ? (
-                <span class="on" aria-current="true" lang={htmlLang[l]}>{localeName[l]}</span>
-              ) : (
-                <a href={switchHref} hreflang={htmlLang[l]} lang={htmlLang[l]} data-lang-pick>{localeName[l]}</a>
-              )
-            ))}
-          </span>
+          <a href="/#check">{t.nav.check}</a>
+          <a href="/#guides">{t.nav.guides}</a>
+          <a href="/#templates">{t.nav.templates}</a>
+          <a href="/#pricing">{t.nav.pricing}</a>
+          {!noAlternates && (
+            <span class="lang-switch" role="group" aria-label={t.switcherLabel}>
+              {locales.map((l) => (
+                l === locale ? (
+                  <span class="on" aria-current="true" lang={htmlLang[l]}>{localeName[l]}</span>
+                ) : (
+                  <a href={switchHref} hreflang={htmlLang[l]} lang={htmlLang[l]} data-lang-pick>{localeName[l]}</a>
+                )
+              ))}
+            </span>
+          )}
         </nav>
       </div>
     </header>
@@ -118,23 +126,21 @@ const ogImage = new URL('/img/og.png', SITE.url).href;
     <footer class="site-foot">
       <div class="wrap foot-inner">
         <div class="foot-brand">
-          <a href={L('/')} class="brand"><Logo size={26} /><span>{SITE.name}</span></a>
+          <a href="/" class="brand"><Logo size={26} /><span>{SITE.name}</span></a>
           <p class="foot-note">{t.footNote}</p>
         </div>
         <div class="foot-cols">
           <div>
-            <h4>{t.foot.product}</h4>
-            <a href={L('/#features')}>{t.foot.features}</a>
-            <a href={L('/#how')}>{t.foot.how}</a>
-            <a href={L('/demo')}>{t.foot.demo}</a>
-            <a href={L('/#faq')}>{t.foot.faq}</a>
-            <a href={L('/blog')}>{t.foot.blog}</a>
+            <h4>{t.foot.tool}</h4>
+            <a href="/#check">{t.nav.check}</a>
+            <a href="/#guides">{t.nav.guides}</a>
+            <a href="/#templates">{t.nav.templates}</a>
+            <a href="/#pricing">{t.nav.pricing}</a>
           </div>
           <div>
-            <h4>{t.foot.helpCenter}</h4>
-            <a href={L('/help/getting-started')}>{t.foot.gettingStarted}</a>
-            <a href={L('/help/add-blocks-in-editor')}>{t.foot.addBlocks}</a>
-            <a href={L('/help')}>{t.foot.allGuides}</a>
+            <h4>{t.foot.oldApp}</h4>
+            <a href={L('/help')}>{t.foot.helpCenter}</a>
+            <a href={L('/blog')}>{t.foot.blog}</a>
           </div>
           <div>
             <h4>{t.foot.contact}</h4>
@@ -155,6 +161,7 @@ const ogImage = new URL('/img/og.png', SITE.url).href;
       (function () {
         try {
           var bar = document.getElementById('lang-bar');
+          if (!bar) return;
           var page = bar.getAttribute('data-page');
           var pref = localStorage.getItem('optimalify-lang');
           var browserJa = (navigator.language || '').toLowerCase().indexOf('ja') === 0;
