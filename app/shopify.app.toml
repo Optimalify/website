@@ -1,12 +1,11 @@
-# Embedded app "Optimalify: App Switch Planner" (org Optimalify, 129921520).
+# Embedded app "Optimalify: Switch to Shell" (org Optimalify, 129921520).
 client_id = "2dc553e50b7dcf1241d85145b261cfa8"
-name = "Optimalify: App Switch Planner"
-handle = "app-switch-planner"
+name = "Optimalify: Switch to Shell"
+handle = "switch-to-shell"
 application_url = "https://optimalify-planner.pages.dev/"
 embedded = true
 
 [build]
-include_config_on_deploy = true
 automatically_update_urls_on_dev = false
 
 [access.admin]

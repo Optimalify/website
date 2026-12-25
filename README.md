@@ -76,7 +76,7 @@ frontmatter (`updated` and `draft` are optional). They render at `/blog/<slug>`,
 
 ## The Shopify app
 
-`app/` is the embedded app "Optimalify: App Switch Planner". It reads the live theme for app blocks and embeds, then
+`app/` is the embedded app "Optimalify: Switch to Shell". It reads the live theme for app blocks and embeds, then
 shows the same guides as the home page. It runs on Cloudflare Pages (`optimalify-planner.pages.dev`), separate from this site.
 
 ```bash
