@@ -1,0 +1,27 @@
+# Embedded app "Optimalify: App Switch Planner" (org Optimalify, 129921520).
+client_id = "2dc553e50b7dcf1241d85145b261cfa8"
+name = "Optimalify: App Switch Planner"
+handle = "app-switch-planner"
+application_url = "https://optimalify-planner.pages.dev/"
+embedded = true
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = false
+
+[access.admin]
+direct_api_mode = "online"
+embedded_app_direct_api_access = true
+
+[access_scopes]
+scopes = "read_themes"
+
+[auth]
+redirect_urls = ["https://optimalify-planner.pages.dev/"]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "/webhooks"

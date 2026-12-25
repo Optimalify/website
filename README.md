@@ -74,6 +74,18 @@ frontmatter (`updated` and `draft` are optional). They render at `/blog/<slug>`,
 - **Platform facts:** cite the Shopify page you checked in a `## Sources` section, and leave out
   anything you cannot verify.
 
+## The Shopify app
+
+`app/` is the embedded app "Optimalify: App Switch Planner". It reads the live theme for app blocks and embeds, then
+shows the same guides as the home page. It runs on Cloudflare Pages (`optimalify-planner.pages.dev`), separate from this site.
+
+```bash
+cd app && node build.mjs && npx wrangler@4 pages deploy --branch main   # code
+shopify app deploy --config shopify.app.toml                            # config: scopes, URLs, webhooks
+```
+
+A change in `src/data/` needs both a push here and a deploy of `app/`. The only secret is `SHOPIFY_API_SECRET`, set in Pages.
+
 ## The old app
 
 Optimalify Customer Account shut down on December 24, 2026 and is off the App Store. Every page except
