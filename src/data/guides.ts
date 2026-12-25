@@ -400,7 +400,7 @@ export const steps: {h: string; p: string}[] = [
 ];
 
 export const plans = {
-  price: '$29',
+  price: '$9',
   free: [
     'Check as many apps as you like',
     `Guides for ${guides.length} types of app`,
@@ -408,7 +408,7 @@ export const plans = {
     'Your list saved in your browser, and a plan you can copy',
   ],
   kit: [
-    'A scan of your theme for app blocks, embeds and leftover code',
+    'A scan of your theme for code that old apps left behind',
     'The prompt filled in with your own pages, products and settings',
     'The old app’s export turned into a file that is ready to import',
     'A side-by-side check of old and new before you cancel',

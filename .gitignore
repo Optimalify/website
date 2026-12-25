@@ -1,5 +1,8 @@
 node_modules/
 dist/
+app/dist/
+.wrangler/
+.dev.vars
 .astro/
 .DS_Store
 *.log
